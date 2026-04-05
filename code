@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <ctype.h>
+#include <conio.h>
+
+
+int main(){
+
+    char question[][100]={">>>   1. Who won the world championship in 2021? ",
+                          ">>>   2. What year did Lewis Hamtilton debut in F1? ", 
+                          ">>>   3. Who won the world championship in 2025? "};
+
+
+    char Options[][100]={"          A. Fernando Alonso","          B. Lewis Hamilton" , "          C. Max Verstappen", "          D. Sebastian Vettel",
+                        "          A. 2007", "          B. 2008", "          C. 2006", "          D. 2004",
+                        "          A. Max Verstappen", "          B. Charles Leclerc", "          C. Lewis Hamilton", "          D. Lando Norris"};
+
+    char answer[3]={'C','A','D'};
+
+    int numberofquestions=sizeof(question)/sizeof(question[0]);
+
+    char guess;
+    int score=0;
+
+    printf("\n\n");
+    printf("****************************************************\n");
+    printf("           Welcome to the formula one quiz!\n");
+    printf("****************************************************\n\n");
+
+    for(int i=0;i<numberofquestions;i++){
+        printf("%s\n",question[i]);
+        printf("\n");
+
+        for(int j=(i*4);j < (i*4)+4;j++){
+            printf("%s\n",Options[j]);
+            printf("\n");
+        }
+
+        printf("Enter your answer: ");
+        scanf(" %c",&guess);
+        printf("\n");
+
+        guess = toupper(guess);
+
+        if (guess == answer[i]){
+            printf(">> Correct!\n");
+            printf("\n");
+            score++;
+        }
+        else{
+            printf("\033[22;31m>> Wrong!\033[0m\n");
+            
+            printf("\n");
+        }
+
+    }
+    printf("****************************************************\n");
+    printf("Your score is %d out of %d.\n",score,numberofquestions);
+    printf("****************************************************\n");
+    printf("\n\n");
+    return 0;
+}
